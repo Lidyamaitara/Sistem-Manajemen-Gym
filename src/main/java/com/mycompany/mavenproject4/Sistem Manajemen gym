@@ -3,10 +3,10 @@ package com.mycompany.mavenproject4;
 public class Mavenproject4 {
 
     static class Member {
-        String idMember;
-        String nama;
-        String jenisMembership;
-        int durasiMembership;
+        private String idMember;
+        private String nama;
+        private String jenisMembership;
+        private int durasiMembership;
 
         Member(String idMember, String nama, String jenisMembership, int durasiMembership) {
             this.idMember = idMember;
@@ -15,37 +15,45 @@ public class Mavenproject4 {
             this.durasiMembership = durasiMembership;
         }
 
-        void tampilkanInfo() {
-            System.out.println("=== DATA MEMBER GYM ===");
-            System.out.println("ID Member        : " + idMember);
-            System.out.println("Nama             : " + nama);
-            System.out.println("Jenis Membership : " + jenisMembership);
-            System.out.println("Durasi           : " + durasiMembership + " bulan");
+        public String getNama() {
+            return nama;
         }
 
-        void perpanjangMembership(int bulan) {
-            durasiMembership = durasiMembership + bulan;
-            System.out.println("Membership berhasil diperpanjang.");
+        public void setNama(String nama) {
+            this.nama = nama;
+        }
+
+        public int getDurasiMembership() {
+            return durasiMembership;
+        }
+
+        public void setDurasiMembership(int durasiMembership) {
+            if (durasiMembership > 0)
+                this.durasiMembership = durasiMembership;
+            else
+                System.out.println("Durasi tidak valid!");
+        }
+
+        void tampilkanInfo() {
+            System.out.println("ID Member : " + idMember);
+            System.out.println("Nama : " + nama);
+            System.out.println("Jenis Membership : " + jenisMembership);
+            System.out.println("Durasi : " + durasiMembership + " bulan");
         }
     }
 
     public static void main(String[] args) {
         Member member1 = new Member("GYM001", "Budi", "Premium", 3);
-        Member member2 = new Member("GYM002", "Andi", "Regular", 1);
 
         member1.tampilkanInfo();
 
-        System.out.println();
+        member1.setNama("Budi Santoso");
+        member1.setDurasiMembership(6);
 
-        member1.perpanjangMembership(2);
+        System.out.println("\nSetelah diubah:");
+        System.out.println("Nama : " + member1.getNama());
+        System.out.println("Durasi : " + member1.getDurasiMembership() + " bulan");
 
-        System.out.println();
-
-        member1.tampilkanInfo();
-
-        System.out.println();
-
-        member2.tampilkanInfo();
+        member1.setDurasiMembership(0);
     }
 }
-
