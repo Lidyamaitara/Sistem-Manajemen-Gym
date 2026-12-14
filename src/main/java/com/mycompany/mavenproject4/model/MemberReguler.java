@@ -1,20 +1,19 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+package com.mycompany.mavenproject4.model;
 
-/**
- *
- * @author acer
- */
-public class Memberreguler {
-    public class MemberReguler extends Member {
+public class MemberReguler extends Member {
     private String fasilitas;
     private double biayaTambahan;
 
-    public MemberReguler(String nama, int umur, String noHp,
+    public MemberReguler(String idMember, String nama, int umur, String noHp,
                          String fasilitas, double biayaTambahan) {
-        super(nama, umur, noHp);
+        super(idMember, nama, umur, noHp);
+        this.fasilitas = fasilitas;
+        this.biayaTambahan = biayaTambahan;
+    }
+
+    public MemberReguler(String idMember, String nama, int umur, String noHp,
+      Membership membership, String fasilitas, double biayaTambahan) {
+        super(idMember, nama, umur, noHp, membership);
         this.fasilitas = fasilitas;
         this.biayaTambahan = biayaTambahan;
     }
@@ -47,5 +46,9 @@ public class Memberreguler {
         tampilkanData();
         tampilkanFasilitas();
     }
-}
+
+    @Override
+    public String getPeran() {
+        return "Member Reguler";
+    }
 }
